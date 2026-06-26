@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>몽글 (Mongle) - 초등 감정 케어 웹앱</title>
+  
+  <!-- Google Fonts: Fredoka (몽글몽글 귀여운 영문/기호), Gaegu (엄청 귀엽고 손글씨 같은 한글 폰트), Gowun Dodum (깔끔하고 가독성 좋은 한글 폰트) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Gaegu:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome (아이콘용) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Ambient background bubbles for pastel theme -->
+  <div class="bg-bubble bubble-1"></div>
+  <div class="bg-bubble bubble-2"></div>
+  <div class="bg-bubble bubble-3"></div>
+  <div class="bg-bubble bubble-4"></div>
+
+  <!-- Toast system for warm feedback messages -->
+  <div id="toast-container"></div>
+
+  <div class="app-container">
+    
+    <!-- ==========================================
+         1. LOGIN SCREEN (입장 화면)
+         ========================================== -->
+    <section id="screen-login" class="screen active">
+      <div class="login-card bubble-shadow">
+        <!-- Logo Cloud & Title -->
+        <div class="logo-area">
+          <div class="main-cloud-logo">
+            <span class="logo-emoji">⛅</span>
+            <div class="cloud-puff puff-1"></div>
+            <div class="cloud-puff puff-2"></div>
+          </div>
+          <h1 class="logo-title">몽글 (Mongle)</h1>
+          <p class="logo-subtitle">오늘 아침, 내 마음에 뜨는 구름은? ⛅</p>
+        </div>
+
+        <!-- Login Input Fields -->
+        <div class="login-form">
+          <div class="input-group">
+            <label for="input-class-no"><i class="fas fa-school text-pink"></i> 학급 정보 입력</label>
+            <input type="text" id="input-class-no" placeholder="예: 5학년 2반 14번 또는 5-2-14" autocomplete="off">
+          </div>
+          
+          <div class="input-group">
+            <label for="input-student-name"><i class="fas fa-user-heart text-blue"></i> 내 이름</label>
+            <input type="text" id="input-student-name" placeholder="이름을 예쁘게 적어줘" autocomplete="off">
+          </div>
+          
+          <button id="btn-login" class="btn-3d btn-primary-3d">
+            교실 문 열고 들어가기 <i class="fas fa-door-open"></i>
+          </button>
+        </div>
+
+        <div class="login-footer">
+          <p>회원가입 없이 이름만 적어도 내 마음이 기록돼요! 🧡</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         2. MAIN APP SCREEN (기록 및 대시보드 화면)
+         ========================================== -->
+    <section id="screen-main" class="screen">
+      <!-- Top Navigation bar & Header -->
+      <header class="app-header">
+        <div class="user-profile">
+          <span class="user-avatar">🧸</span>
+          <span id="welcome-banner" class="user-name">5학년 1반 12번 김민우 학생</span>
+        </div>
+        
+        <!-- Timer widget -->
+        <div class="timer-widget">
+          <div class="timer-circle">
+            <i class="far fa-clock"></i>
+            <span id="timer-text">03:00</span>
+          </div>
+          <div class="timer-bar-outer">
+            <div id="timer-progress" class="timer-bar-inner"></div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Dynamic Question Banner (AI dynamic text based on yesterday) -->
+      <div class="question-banner-card bubble-shadow">
+        <div class="sparkle-icon-left">✨</div>
+        <h2 id="dynamic-question" class="headline-question">
+          민우야, 오늘 기분은 어때?<br>
+          오늘의 마음 날씨를 알려줘 😊
+        </h2>
+        <div class="sparkle-icon-right">✨</div>
+      </div>
+
+      <!-- Navigation Tabs (Write / Report Dashboard) -->
+      <nav class="navigation-tabs">
+        <button id="tab-write" class="tab-btn active">
+          <i class="fas fa-feather-alt"></i> 마음 날씨 기록하기
+        </button>
+        <button id="tab-report" class="tab-btn">
+          <i class="fas fa-chart-line"></i> 내 마음 보관함 (AI)
+        </button>
+      </nav>
+
+      <!-- ==================== TAB VIEW 1: WRITE ==================== -->
+      <div id="view-write" class="tab-view active">
+        <!-- Emotion Cloud Cards -->
+        <div class="emotions-grid">
+          
+          <!-- Green Cloud (평온 / 행복) -->
+          <div id="cloud-green" class="cloud-card green-card" title="초록 구름: 행복/평온">
+            <div class="cloud-svg-wrapper">
+              <svg viewBox="0 0 100 80" class="cloud-svg anim-float-green">
+                <path d="M20,50 C10,50 5,40 12,30 C12,18 25,10 40,15 C48,5 65,5 75,18 C85,15 95,25 92,38 C98,48 90,62 78,60 L20,60 C18,60 18,50 20,50 Z" fill="#A8E6CF"/>
+                <!-- Cute Face -->
+                <circle cx="35" cy="33" r="3.5" fill="#3D3D3D"/>
+                <circle cx="55" cy="33" r="3.5" fill="#3D3D3D"/>
+                <!-- Smile Mouth -->
+                <path d="M 40 40 Q 45 46 50 40" stroke="#3D3D3D" stroke-width="3" fill="none" stroke-linecap="round"/>
+                <!-- Pink Cheeks -->
+                <ellipse cx="30" cy="37" rx="4" ry="2.5" fill="#FFAAA6"/>
+                <ellipse cx="60" cy="37" rx="4" ry="2.5" fill="#FFAAA6"/>
+              </svg>
+            </div>
+            <span class="cloud-title">행복하고 평온해요</span>
+            <span class="cloud-status-badge green-badge">초록 신호등</span>
+          </div>
+
+          <!-- Yellow Cloud (불안 / 지침) -->
+          <div id="cloud-yellow" class="cloud-card yellow-card" title="노랑 구름: 불안/지침">
+            <div class="cloud-svg-wrapper">
+              <svg viewBox="0 0 100 80" class="cloud-svg anim-float-yellow">
+                <path d="M20,50 C10,50 5,40 12,30 C12,18 25,10 40,15 C48,5 65,5 75,18 C85,15 95,25 92,38 C98,48 90,62 78,60 L20,60 C18,60 18,50 20,50 Z" fill="#FFEAA7"/>
+                <!-- Cute Face -->
+                <!-- Worried Eyes (slanted) -->
+                <path d="M31,34 L37,32" stroke="#3D3D3D" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M59,34 L53,32" stroke="#3D3D3D" stroke-width="2.5" stroke-linecap="round"/>
+                <circle cx="34" cy="36" r="3" fill="#3D3D3D"/>
+                <circle cx="56" cy="36" r="3" fill="#3D3D3D"/>
+                <!-- Sad Mouth -->
+                <path d="M 42 45 Q 45 41 48 45" stroke="#3D3D3D" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                <!-- Sweat Drop -->
+                <path d="M68,30 C68,30 71,24 71,26 C71,28 69,30 68,30 Z" fill="#74B9FF" class="anim-sweat"/>
+              </svg>
+            </div>
+            <span class="cloud-title">불안하고 피곤해요</span>
+            <span class="cloud-status-badge yellow-badge">노랑 신호등</span>
+          </div>
+
+          <!-- Red Cloud (화남 / 슬픔) -->
+          <div id="cloud-red" class="cloud-card red-card" title="빨강 구름: 화남/슬픔">
+            <div class="cloud-svg-wrapper">
+              <svg viewBox="0 0 100 80" class="cloud-svg anim-float-red">
+                <path d="M20,50 C10,50 5,40 12,30 C12,18 25,10 40,15 C48,5 65,5 75,18 C85,15 95,25 92,38 C98,48 90,62 78,60 L20,60 C18,60 18,50 20,50 Z" fill="#FF8B94"/>
+                <!-- Cute Face -->
+                <!-- Angry Eyebrows -->
+                <path d="M30,30 L38,34" stroke="#3D3D3D" stroke-width="3" stroke-linecap="round"/>
+                <path d="M60,30 L52,34" stroke="#3D3D3D" stroke-width="3" stroke-linecap="round"/>
+                <!-- Teary Eyes -->
+                <circle cx="34" cy="37" r="3" fill="#3D3D3D"/>
+                <circle cx="56" cy="37" r="3" fill="#3D3D3D"/>
+                <!-- Angry/Crying Mouth -->
+                <path d="M 41 47 Q 45 42 49 47" stroke="#3D3D3D" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                <!-- Tears -->
+                <ellipse cx="32" cy="42" rx="2" ry="3" fill="#74B9FF" class="anim-tear-left"/>
+                <ellipse cx="58" cy="42" rx="2" ry="3" fill="#74B9FF" class="anim-tear-right"/>
+              </svg>
+            </div>
+            <span class="cloud-title">화나고 속상해요</span>
+            <span class="cloud-status-badge red-badge">빨강 신호등</span>
+          </div>
+
+        </div>
+
+        <!-- One Line Heart Diary (Reveals smoothly after choosing cloud) -->
+        <div id="diary-section" class="diary-input-section bubble-shadow">
+          <div class="diary-header">
+            <span class="diary-title-icon">💌</span>
+            <h3 id="diary-guide-text">그렇게 느낀 이유를 선생님에게만 살짝 들려줄래?</h3>
+          </div>
+          
+          <div class="textarea-wrapper">
+            <textarea id="diary-textarea" placeholder="선생님에게 전하고 싶은 이야기를 자유롭게 써 보세요 (비밀 보장!)" maxlength="100"></textarea>
+            <div id="char-counter" class="char-count-badge">0 / 100</div>
+          </div>
+          
+          <button id="btn-submit" class="btn-3d btn-submit-3d">
+            선생님에게 내 마음 보내기 <i class="fas fa-paper-plane"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- ==================== TAB VIEW 2: REPORT ==================== -->
+      <div id="view-report" class="tab-view">
+        <div class="dashboard-grid">
+          
+          <!-- Greeting Banner -->
+          <div class="dashboard-card full-width greeting-card">
+            <p id="report-greeting">💚 <span>김민우</span>이의 예쁜 마음 일기 보관함이야</p>
+          </div>
+
+          <!-- Chart Box (Recent 7 days mood trend) -->
+          <div class="dashboard-card chart-card-box">
+            <h3 class="card-title"><i class="fas fa-chart-bar text-green"></i> 최근 기분 흐름 (일주일)</h3>
+            <div class="chart-container-outer">
+              <div id="recent-chart" class="bar-chart-grid">
+                <!-- Dynamically Populated Bars -->
+              </div>
+            </div>
+            <div class="chart-legend">
+              <span>🔴 1점 (속상)</span>
+              <span>🟡 2점 (피곤)</span>
+              <span>🟢 3점 (행복)</span>
+            </div>
+          </div>
+
+          <!-- Calendar Box -->
+          <div class="dashboard-card calendar-card-box">
+            <h3 id="report-title" class="card-title"><i class="fas fa-calendar-alt text-purple"></i> 내 마음 캘린더 📅</h3>
+            <div id="calendar-grid" class="calendar-grid-container">
+              <!-- Dynamically Populated Calendar Grid -->
+            </div>
+          </div>
+
+          <!-- AI Feedback Care Box -->
+          <div class="dashboard-card full-width ai-care-card">
+            <div class="ai-robot-badge">
+              <div class="robot-face">🤖</div>
+              <span>AI 마음 분석</span>
+            </div>
+            <div class="ai-feedback-balloon">
+              <p id="ai-feedback-text">아직 기록된 마음 날씨가 없어! 오늘의 기분을 기록하면 AI 로봇이 따뜻한 케어 한마디를 건넬 거야. 💕</p>
+            </div>
+          </div>
+
+          <!-- ==========================================
+               JUDGE TEST INTERFACE (해커톤 평가용 제어판)
+               ========================================== -->
+          <div class="dashboard-card full-width judge-test-card">
+            <h4 class="judge-title"><i class="fas fa-tools"></i> [심사위원용] 가상 데이터 주입 시뮬레이터</h4>
+            <p class="judge-desc">
+              학생들이 아침마다 로그인하고 어제 기록에 맞춰 동적 텍스트가 작동하는 시나리오를 즉시 확인하기 위해 제작된 테스트 패널입니다.
+            </p>
+            <div class="judge-btn-group">
+              <button id="btn-test-red" class="btn-judge red-test-btn">
+                <i class="fas fa-exclamation-circle"></i> 어제 '빨강 구름' 기록 강제 주입
+              </button>
+              <button id="btn-test-seven" class="btn-judge seven-test-btn">
+                <i class="fas fa-database"></i> 최근 7일치 기분 임의 주입 (통계 확인용)
+              </button>
+            </div>
+            <div id="test-alert" class="test-toast-info"></div>
+            <div class="judge-instructions">
+              <strong>💡 시나리오 검증 팁:</strong><br>
+              1. <code>어제 빨강구름 기록 주입</code> 버튼을 클릭합니다.<br>
+              2. 화면을 새로고침(F5) 하거나 번호/이름으로 재로그인합니다.<br>
+              3. 메인 배너의 질문이 <strong>"민우야, 어제 속상한 일은 좀 괜찮아졌어? 오늘의 마음 날씨를 알려줘 ⛅"</strong> 로 동적 위로 멘트로 바뀌어 있는 모습을 완벽히 확인할 수 있습니다!
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         3. FORTUNE COOKIE REWARD MODAL (포춘쿠키 연출 모달)
+         ========================================== -->
+    <div id="modal-cookie" class="modal-overlay">
+      <div class="modal-container">
+        
+        <!-- Part A: Cookie Animation Area -->
+        <div id="cookie-wrapper" class="cookie-click-zone">
+          <div class="cookie-main">
+            <!-- Left piece of cookie -->
+            <div class="cookie-piece cookie-left">
+              <svg viewBox="0 0 100 100" class="cookie-half-svg">
+                <path d="M90,50 C85,25 60,10 40,25 C20,38 18,62 38,78 C55,90 85,75 90,50 Z" fill="#E5C290" stroke="#C5A170" stroke-width="2"/>
+                <path d="M42,28 C35,32 32,45 35,55 C38,65 50,70 55,65" stroke="#FFF" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.3"/>
+              </svg>
+            </div>
+            <!-- Right piece of cookie -->
+            <div class="cookie-piece cookie-right">
+              <svg viewBox="0 0 100 100" class="cookie-half-svg">
+                <path d="M10,50 C15,25 40,10 60,25 C80,38 82,62 62,78 C45,90 15,75 10,50 Z" fill="#E5C290" stroke="#C5A170" stroke-width="2"/>
+                <path d="M58,28 C65,32 68,45 65,55 C62,65 50,70 45,65" stroke="#FFF" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.3"/>
+              </svg>
+            </div>
+          </div>
+          <div class="cookie-guide-text">
+            <span class="cookie-hand-icon">👈</span> 포춘쿠키를 터치해 행운을 열어봐! <span class="cookie-hand-icon">👉</span>
+          </div>
+        </div>
+
+        <!-- Part B: Receipt Fortune Card (Revealed after cracking cookie) -->
+        <div id="receipt-card" class="receipt-card-wrapper">
+          <!-- Receipt jagged header -->
+          <div class="receipt-jagged-header"></div>
+          
+          <div class="receipt-body">
+            <div class="receipt-logo">
+              <span>🌈 몽글 (Mongle) 마음 케어</span>
+            </div>
+            
+            <div class="receipt-divider"></div>
+            
+            <div class="receipt-meta">
+              <p><span>일 자:</span> <strong id="receipt-date">2026-06-26 08:30</strong></p>
+              <p><span>고 객:</span> <strong id="receipt-student">5학년 2반 14번 김민우</strong></p>
+              <p><span>상 태:</span> <strong>전송완료 (선생님 수신함) 📤</strong></p>
+            </div>
+            
+            <div class="receipt-divider"></div>
+            
+            <!-- Fortune Content Items -->
+            <div class="receipt-section">
+              <h4 class="section-title"><i class="fas fa-envelope-open-text text-pink"></i> 오늘의 응원 메시지</h4>
+              <p id="receipt-message" class="receipt-content-text font-accent">"오늘 너에게 엄청난 행운이 찾아올 거야!"</p>
+            </div>
+            
+            <div class="receipt-section">
+              <h4 class="section-title"><i class="fas fa-star text-yellow"></i> 오늘 하면 좋은 일 (미션)</h4>
+              <p id="receipt-mission" class="receipt-content-text font-accent">"짝꿍에게 먼저 밝고 씩씩하게 인사하기"</p>
+            </div>
+            
+            <div class="receipt-grid">
+              <div class="receipt-grid-item">
+                <span class="item-label"><i class="fas fa-palette text-blue"></i> 행운의 색깔</span>
+                <div id="receipt-color" class="color-preview-chip"></div>
+                <strong id="receipt-color-name" class="color-text-desc">민트 그린</strong>
+              </div>
+              
+              <div class="receipt-grid-item">
+                <span class="item-label"><i class="fas fa-hashtag text-pink"></i> 행운의 숫자</span>
+                <span id="receipt-number" class="lucky-number-badge">7번</span>
+              </div>
+            </div>
+            
+            <div class="receipt-divider-dash"></div>
+            
+            <!-- Cute barcode design -->
+            <div class="receipt-barcode-area">
+              <div class="barcode-lines"></div>
+              <p class="barcode-number">LOVE-YOURSELF-2026</p>
+            </div>
+
+            <button id="btn-close-receipt" class="btn-receipt-confirm">
+              행운 담아 교실로 가기 <i class="fas fa-check-circle"></i>
+            </button>
+          </div>
+          
+          <!-- Receipt jagged footer -->
+          <div class="receipt-jagged-footer"></div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

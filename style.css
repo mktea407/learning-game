@@ -1,0 +1,1391 @@
+/*
+ * 몽글 (Mongle) - style.css
+ * 몽글몽글 파스텔 톤 & 산리오풍 테마 스타일시트
+ */
+
+:root {
+  /* 파스텔톤 컬러 팔레트 */
+  --bg-butter: #FFFBF0;
+  --bg-pink: #FFF0F5;
+  --primary-pink: #FFB7B2;
+  --primary-pink-dark: #FF9B94;
+  --primary-blue: #B5EAD7;
+  --primary-blue-dark: #8DE0C2;
+  --accent-purple: #E8AEB7;
+  --text-dark: #4A4A4A;
+  --text-muted: #7E7E7E;
+  
+  /* 감정 구름 색상 */
+  --green-cloud: #A8E6CF;
+  --green-cloud-light: #E8F8F2;
+  --yellow-cloud: #FFEAA7;
+  --yellow-cloud-light: #FFF9E6;
+  --red-cloud: #FF8B94;
+  --red-cloud-light: #FFEBEF;
+  
+  /* 폰트 및 모서리 */
+  --font-main: 'Gowun Dodum', sans-serif;
+  --font-hand: 'Gaegu', cursive;
+  --font-eng: 'Fredoka', sans-serif;
+  --radius-lg: 28px;
+  --radius-md: 18px;
+  --radius-sm: 10px;
+}
+
+/* ==========================================
+   기본 스타일 및 초기화
+   ========================================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-main);
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: linear-gradient(135deg, var(--bg-butter) 0%, var(--bg-pink) 100%);
+  background-attachment: fixed;
+  color: var(--text-dark);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* 몽글몽글 배경 거품 장식 */
+.bg-bubble {
+  position: fixed;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,0.7) 0%, rgba(255,255,255,0) 70%);
+  filter: blur(10px);
+  z-index: -1;
+  pointer-events: none;
+}
+.bubble-1 { width: 300px; height: 300px; top: -100px; left: -100px; background: rgba(181, 234, 215, 0.4); }
+.bubble-2 { width: 400px; height: 400px; bottom: -150px; right: -150px; background: rgba(255, 183, 178, 0.4); }
+.bubble-3 { width: 250px; height: 250px; top: 40%; right: -50px; background: rgba(255, 234, 167, 0.3); }
+.bubble-4 { width: 200px; height: 200px; bottom: 30%; left: -50px; background: rgba(232, 174, 183, 0.2); }
+
+/* 전체 앱 레이아웃 */
+.app-container {
+  width: 100%;
+  max-width: 650px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  justify-content: center;
+}
+
+/* 화면 보이기/숨기기 컨트롤 */
+.screen {
+  display: none;
+  width: 100%;
+  animation: fadeInScreen 0.5s ease-out forwards;
+}
+.screen.active {
+  display: block;
+}
+
+@keyframes fadeInScreen {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 둥글둥글 몽글 섀도우 */
+.bubble-shadow {
+  box-shadow: 0 10px 30px rgba(74, 74, 74, 0.05),
+              0 1px 3px rgba(74, 74, 74, 0.02),
+              inset 0 4px 0 rgba(255, 255, 255, 0.6);
+}
+
+/* ==========================================
+   1. 입장 화면 (로그인) 스타일
+   ========================================== */
+.login-card {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(20px);
+  border: 4px solid #FFF;
+  border-radius: var(--radius-lg);
+  padding: 40px 30px;
+  text-align: center;
+  width: 100%;
+}
+
+.logo-area {
+  margin-bottom: 35px;
+}
+
+.main-cloud-logo {
+  font-size: 4.5rem;
+  position: relative;
+  display: inline-block;
+  animation: floatLogo 4s ease-in-out infinite;
+}
+
+@keyframes floatLogo {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(2deg); }
+}
+
+.logo-title {
+  font-family: var(--font-hand);
+  font-size: 3.2rem;
+  color: var(--text-dark);
+  text-shadow: 2px 2px 0px #FFF;
+  margin-top: 10px;
+  letter-spacing: -1px;
+}
+
+.logo-subtitle {
+  font-size: 1.15rem;
+  color: var(--text-muted);
+  margin-top: 5px;
+}
+
+/* 3D 입체형 핑크/블루 버튼 */
+.btn-3d {
+  width: 100%;
+  padding: 16px 20px;
+  font-family: var(--font-main);
+  font-size: 1.25rem;
+  font-weight: 700;
+  border-radius: var(--radius-md);
+  border: none;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.1s ease;
+  outline: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-primary-3d {
+  background-color: var(--primary-pink);
+  color: #FFF;
+  box-shadow: 0 6px 0 var(--primary-pink-dark), 0 12px 24px rgba(255, 155, 148, 0.3);
+  text-shadow: 1px 1px 0px rgba(0,0,0,0.1);
+}
+.btn-primary-3d:hover {
+  background-color: #FFAAA6;
+}
+.btn-primary-3d:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 var(--primary-pink-dark), 0 6px 12px rgba(255, 155, 148, 0.3);
+}
+
+.btn-submit-3d {
+  background-color: var(--primary-pink);
+  color: #FFF;
+  box-shadow: 0 6px 0 var(--primary-pink-dark), 0 12px 24px rgba(255, 155, 148, 0.2);
+}
+.btn-submit-3d:hover {
+  background-color: #FFAAA6;
+}
+.btn-submit-3d:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 var(--primary-pink-dark), 0 6px 12px rgba(255, 155, 148, 0.2);
+}
+
+/* 인풋 입력 필드 그룹 */
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.input-group {
+  text-align: left;
+}
+
+.input-group label {
+  display: block;
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  margin-left: 5px;
+}
+.input-group label i {
+  margin-right: 5px;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 15px 20px;
+  border-radius: var(--radius-md);
+  border: 3px solid #F1ECE6;
+  background-color: #FAF8F5;
+  font-size: 1.15rem;
+  color: var(--text-dark);
+  transition: all 0.3s ease;
+  outline: none;
+}
+.input-group input:focus {
+  border-color: var(--primary-pink);
+  background-color: #FFF;
+  box-shadow: 0 0 0 4px rgba(255, 183, 178, 0.2);
+}
+
+.login-footer {
+  margin-top: 30px;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================
+   2. 메인 애플리케이션 화면 스타일
+   ========================================== */
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255,255,255,0.7);
+  padding: 8px 18px;
+  border-radius: 50px;
+  border: 2px solid #FFF;
+}
+
+.user-avatar {
+  font-size: 1.4rem;
+}
+
+.user-name {
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--text-dark);
+}
+
+/* 타이머 UI */
+.timer-widget {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.7);
+  padding: 8px 15px;
+  border-radius: 50px;
+  border: 2px solid #FFF;
+}
+
+.timer-circle {
+  font-family: var(--font-eng);
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--text-dark);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.timer-circle.urgent {
+  color: #ff7675;
+  animation: pulseTimerText 1s infinite alternate;
+}
+
+@keyframes pulseTimerText {
+  from { transform: scale(1); }
+  to { transform: scale(1.08); }
+}
+
+.timer-bar-outer {
+  width: 60px;
+  height: 8px;
+  background-color: #E2E2E2;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.timer-bar-inner {
+  height: 100%;
+  width: 100%;
+  background-color: var(--primary-pink);
+  border-radius: 4px;
+  transition: width 1s linear, background-color 0.5s ease;
+}
+.timer-bar-inner.urgent {
+  background-color: #ff7675;
+}
+
+/* 동적 AI 질문 배너 */
+.question-banner-card {
+  background: rgba(255, 255, 255, 0.85);
+  border: 4px solid #FFF;
+  border-radius: var(--radius-lg);
+  padding: 25px;
+  text-align: center;
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.sparkle-icon-left, .sparkle-icon-right {
+  position: absolute;
+  font-size: 1.5rem;
+  top: 15px;
+}
+.sparkle-icon-left { left: 20px; }
+.sparkle-icon-right { right: 20px; }
+
+.headline-question {
+  font-family: var(--font-hand);
+  font-size: 2.1rem;
+  line-height: 1.35;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.headline-question .highlight {
+  background: linear-gradient(to top, rgba(181, 234, 215, 0.4) 40%, transparent 40%);
+  display: inline-block;
+  padding: 0 4px;
+}
+
+/* 어제 빨강 기분인 경우의 위로 테두리 디자인 */
+.question-banner-card.care-mode {
+  border-color: var(--accent-purple);
+  background: linear-gradient(135deg, #FFF5F6 0%, #FFF0F5 100%);
+}
+.question-banner-card.care-mode .headline-question .highlight {
+  background: linear-gradient(to top, rgba(255, 183, 178, 0.4) 40%, transparent 40%);
+}
+
+/* 내비게이션 탭 버튼 */
+.navigation-tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.tab-btn {
+  flex: 1;
+  padding: 14px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  border-radius: var(--radius-md);
+  border: 3px solid #FFF;
+  background-color: rgba(255, 255, 255, 0.5);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  outline: none;
+}
+.tab-btn.active {
+  background-color: #FFF;
+  border-color: #FFF;
+  color: var(--text-dark);
+  box-shadow: 0 8px 20px rgba(74, 74, 74, 0.05);
+  transform: translateY(-2px);
+}
+
+/* 탭 뷰 */
+.tab-view {
+  display: none;
+}
+.tab-view.active {
+  display: block;
+}
+
+/* ==========================================
+   감정 구름 선택 컴포넌트
+   ========================================== */
+.emotions-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.cloud-card {
+  background-color: rgba(255,255,255,0.7);
+  border: 4px solid #FFF;
+  border-radius: var(--radius-lg);
+  padding: 20px 10px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.cloud-svg-wrapper {
+  width: 90px;
+  height: 75px;
+  margin-bottom: 12px;
+}
+
+.cloud-svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0px 4px 6px rgba(0, 0, 0, 0.05));
+  transition: all 0.3s ease;
+}
+
+.cloud-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 10px;
+  word-break: keep-all;
+}
+
+.cloud-status-badge {
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+.green-badge { background-color: var(--green-cloud-light); color: #2D6A4F; }
+.yellow-badge { background-color: var(--yellow-cloud-light); color: #D4A373; }
+.red-badge { background-color: var(--red-cloud-light); color: #BA1A1A; }
+
+/* 구름 호버/클릭 효과 */
+.cloud-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 25px rgba(0,0,0,0.05);
+}
+
+.cloud-card.selected {
+  border-color: var(--primary-pink);
+  transform: scale(1.06) translateY(-4px);
+  box-shadow: 0 10px 25px rgba(255, 183, 178, 0.25);
+  background-color: #FFF;
+}
+.cloud-card.selected.green-card { border-color: var(--green-cloud); }
+.cloud-card.selected.yellow-card { border-color: var(--yellow-cloud); }
+.cloud-card.selected.red-card { border-color: var(--red-cloud); }
+
+/* 구름 둥둥 뜨는 키프레임 애니메이션 */
+.anim-float-green { animation: floatCloudGreen 5s ease-in-out infinite; }
+.anim-float-yellow { animation: floatCloudYellow 6s ease-in-out infinite 0.5s; }
+.anim-float-red { animation: floatCloudRed 4.5s ease-in-out infinite 0.2s; }
+
+@keyframes floatCloudGreen {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes floatCloudYellow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+@keyframes floatCloudRed {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+/* 땀방울 애니메이션 */
+.anim-sweat {
+  animation: dripSweat 2s infinite ease-in-out;
+  transform-origin: center;
+}
+@keyframes dripSweat {
+  0% { transform: translateY(-3px); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: translateY(5px); opacity: 0; }
+}
+
+/* 눈물 애니메이션 */
+.anim-tear-left { animation: cryTear 1.8s infinite ease-in-out; }
+.anim-tear-right { animation: cryTear 1.8s infinite ease-in-out 0.9s; }
+@keyframes cryTear {
+  0% { transform: translateY(0) scale(0.8); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: translateY(6px) scale(1.1); opacity: 0; }
+}
+
+/* ==========================================
+   한 줄 마음 일기 영역
+   ========================================== */
+.diary-input-section {
+  background-color: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(20px);
+  border: 4px solid #FFF;
+  border-radius: var(--radius-lg);
+  padding: 25px;
+  display: none;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.diary-input-section.visible {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.diary-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 15px;
+}
+
+.diary-title-icon {
+  font-size: 1.5rem;
+}
+
+.diary-header h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  line-height: 1.4;
+}
+
+.textarea-wrapper {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.textarea-wrapper textarea {
+  width: 100%;
+  height: 110px;
+  padding: 15px;
+  border-radius: var(--radius-md);
+  border: 3px solid #F1ECE6;
+  background-color: #FAF8F5;
+  font-size: 1.1rem;
+  color: var(--text-dark);
+  resize: none;
+  outline: none;
+  transition: all 0.3s ease;
+  line-height: 1.5;
+}
+.textarea-wrapper textarea:focus {
+  border-color: var(--primary-pink);
+  background-color: #FFF;
+  box-shadow: 0 0 0 4px rgba(255, 183, 178, 0.15);
+}
+
+.char-count-badge {
+  position: absolute;
+  bottom: 12px;
+  right: 15px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #A29BFE;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 2px 8px;
+  border-radius: 10px;
+  border: 1px solid #ECECEC;
+  font-family: var(--font-eng);
+}
+
+/* ==========================================
+   3. 내 마음 보관함 (대시보드) 스타일
+   ========================================== */
+.dashboard-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.dashboard-card {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(15px);
+  border: 4px solid #FFF;
+  border-radius: var(--radius-lg);
+  padding: 25px;
+}
+
+.dashboard-card.full-width {
+  width: 100%;
+}
+
+.greeting-card {
+  background: linear-gradient(135deg, rgba(181, 234, 215, 0.2) 0%, rgba(255, 255, 255, 0.7) 100%);
+  padding: 18px 25px;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+.greeting-card span {
+  color: var(--primary-pink-dark);
+  font-family: var(--font-hand);
+  font-size: 1.8rem;
+  margin-right: 2px;
+}
+
+.card-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: var(--text-dark);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* 7일 감정 막대그래프 */
+.chart-container-outer {
+  height: 160px;
+  display: flex;
+  align-items: flex-end;
+  border-bottom: 2px solid #EAEAEA;
+  padding-bottom: 5px;
+  margin-bottom: 15px;
+}
+
+.bar-chart-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  width: 100%;
+  height: 100%;
+  gap: 12px;
+}
+
+.chart-column {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  height: 100%;
+  cursor: help;
+  position: relative;
+}
+
+.bar-outer {
+  width: 24px;
+  height: 100%;
+  background-color: #F1EFF5;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+}
+
+.bar-inner {
+  width: 100%;
+  border-radius: 12px;
+  position: relative;
+  animation: growBar 0.8s ease-in-out forwards;
+}
+
+@keyframes growBar {
+  from { height: 0; }
+}
+
+.bar-score {
+  display: none;
+}
+
+.chart-label-emoji {
+  margin-top: 8px;
+  font-size: 1.15rem;
+}
+.chart-label-date {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-weight: 700;
+  margin-top: 2px;
+  font-family: var(--font-eng);
+}
+
+.chart-legend {
+  display: flex;
+  justify-content: space-around;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.empty-dashboard-msg {
+  grid-column: span 7;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--text-muted);
+  text-align: center;
+  font-size: 1rem;
+}
+.empty-dashboard-msg p:first-child {
+  font-weight: 700;
+  color: var(--text-dark);
+  font-size: 1.1rem;
+  margin-bottom: 5px;
+}
+
+/* 달력 그리드 */
+.calendar-grid-container {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  text-align: center;
+}
+
+.calendar-day {
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 4px;
+  border-radius: var(--radius-sm);
+  background-color: rgba(255, 255, 255, 0.4);
+  border: 1px dashed #E2E2E2;
+}
+
+.calendar-day.header {
+  background-color: transparent;
+  border: none;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  aspect-ratio: auto;
+  padding: 5px 0;
+}
+.calendar-day.header:first-child { color: #ff7675; }
+.calendar-day.header:last-child { color: #74b9ff; }
+
+.calendar-day.empty {
+  visibility: hidden;
+}
+
+.calendar-day.date-cell {
+  background-color: #FFF;
+  border: 2px solid #FFF;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+}
+
+.day-number {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #888;
+  font-family: var(--font-eng);
+  align-self: flex-start;
+}
+
+.emoji-container {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+/* 달력 감정별 하이라이트 */
+.cal-green { background-color: var(--green-cloud-light) !important; border-color: var(--green-cloud) !important; }
+.cal-yellow { background-color: var(--yellow-cloud-light) !important; border-color: var(--yellow-cloud) !important; }
+.cal-red { background-color: var(--red-cloud-light) !important; border-color: var(--red-cloud) !important; }
+
+/* AI 케어 리포트 팝업 풍선 */
+.ai-care-card {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  background: linear-gradient(135deg, #FFF9E6 0%, #FFF0F5 100%);
+  border-color: var(--primary-pink);
+}
+
+.ai-robot-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+.robot-face {
+  font-size: 1.8rem;
+  animation: robotNod 3s ease-in-out infinite;
+}
+
+@keyframes robotNod {
+  0%, 100% { transform: rotate(0deg); }
+  33% { transform: rotate(-5deg) translateY(-2px); }
+  66% { transform: rotate(5deg) translateY(0); }
+}
+
+.ai-feedback-balloon {
+  background-color: #FFF;
+  border: 2px solid #FFF;
+  border-radius: var(--radius-md);
+  padding: 18px;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  position: relative;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.01), 0 5px 15px rgba(0,0,0,0.02);
+}
+
+.ai-feedback-balloon strong {
+  color: var(--text-dark);
+}
+
+.ai-feedback-balloon::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: 20px;
+  border-width: 0 10px 10px 10px;
+  border-style: solid;
+  border-color: transparent transparent #FFF transparent;
+}
+
+/* 심사위원용 디버그 패널 */
+.judge-test-card {
+  background-color: #FAF8FF;
+  border: 3px dashed #B8A8D9;
+}
+.judge-title {
+  font-size: 1.1rem;
+  color: #6C5CE7;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.judge-desc {
+  font-size: 0.95rem;
+  color: #636E72;
+  line-height: 1.4;
+  margin-bottom: 15px;
+}
+.judge-btn-group {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.btn-judge {
+  flex: 1;
+  padding: 10px 12px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+  border: none;
+  cursor: pointer;
+  color: #FFF;
+  transition: all 0.2s ease;
+}
+.red-test-btn {
+  background-color: #FF7675;
+  box-shadow: 0 4px 0 #D63031;
+}
+.red-test-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #D63031; }
+.seven-test-btn {
+  background-color: #6C5CE7;
+  box-shadow: 0 4px 0 #5F27CD;
+}
+.seven-test-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #5F27CD; }
+
+.test-toast-info {
+  display: none;
+  background-color: #2D3436;
+  color: #FFF;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  margin-top: 10px;
+}
+.test-toast-info.show {
+  display: block;
+}
+
+.judge-instructions {
+  font-size: 0.85rem;
+  color: #636E72;
+  background-color: #FFF;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid #ECECEC;
+  margin-top: 15px;
+  line-height: 1.5;
+}
+
+/* ==========================================
+   4. 포춘 쿠키 모달 & 리워드 영수증 연출
+   ========================================== */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(74, 74, 74, 0.4);
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+  padding: 20px;
+}
+
+.modal-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-container {
+  width: 100%;
+  max-width: 420px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 포춘쿠키 클릭 인터페이스 */
+.cookie-click-zone {
+  cursor: pointer;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.cookie-main {
+  width: 190px;
+  height: 150px;
+  position: relative;
+  margin-bottom: 25px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.cookie-piece {
+  position: absolute;
+  width: 110px;
+  height: 110px;
+  transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.8s;
+  transform-origin: center;
+}
+
+.cookie-left {
+  left: 20px;
+  transform: rotate(0deg) translateX(0);
+  z-index: 2;
+}
+
+.cookie-right {
+  right: 20px;
+  transform: rotate(0deg) translateX(0);
+  z-index: 1;
+}
+
+/* 쪼개지는 연출 키클래스 */
+.cookie-left.split {
+  transform: translate(-90px, -20px) rotate(-55deg) scale(0.85);
+  opacity: 0;
+}
+.cookie-right.split {
+  transform: translate(90px, -20px) rotate(55deg) scale(0.85);
+  opacity: 0;
+}
+
+.cookie-half-svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 10px 15px rgba(116, 92, 60, 0.2));
+}
+
+.cookie-guide-text {
+  background-color: #FFF;
+  padding: 10px 20px;
+  border-radius: 30px;
+  font-weight: 700;
+  font-size: 1rem;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+  animation: pulseGuide 1.5s infinite alternate;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+@keyframes pulseGuide {
+  from { transform: scale(1); }
+  to { transform: scale(1.05); }
+}
+
+.cookie-hand-icon {
+  font-size: 1.1rem;
+}
+
+/* 행운 영수증 카드 */
+.receipt-card-wrapper {
+  background-color: #FFF;
+  width: 100%;
+  border-radius: 4px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+  display: none;
+  opacity: 0;
+  transform: translateY(150px) scale(0.9);
+  transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.8s;
+  overflow: hidden;
+}
+
+.receipt-card-wrapper.show {
+  display: block;
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* 영수증 톱니바퀴 삼각형 커터 */
+.receipt-jagged-header {
+  height: 12px;
+  background-image: linear-gradient(135deg, transparent 50%, #fff 50%), linear-gradient(225deg, transparent 50%, #fff 50%);
+  background-size: 12px 12px;
+  background-repeat: repeat-x;
+  width: 100%;
+  transform: rotate(180deg);
+  background-position: bottom;
+  background-color: rgba(74, 74, 74, 0.2);
+}
+
+.receipt-jagged-footer {
+  height: 12px;
+  background-image: linear-gradient(135deg, transparent 50%, #fff 50%), linear-gradient(225deg, transparent 50%, #fff 50%);
+  background-size: 12px 12px;
+  background-repeat: repeat-x;
+  width: 100%;
+  background-position: top;
+  background-color: rgba(74, 74, 74, 0.2);
+}
+
+.receipt-body {
+  padding: 30px 25px 20px 25px;
+}
+
+.receipt-logo {
+  text-align: center;
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--text-dark);
+}
+
+.receipt-divider {
+  border-bottom: 2px dashed #E2E2E2;
+  margin: 15px 0;
+}
+.receipt-divider-dash {
+  border-bottom: 2px dashed #CDCDCD;
+  margin: 20px 0 15px 0;
+}
+
+.receipt-meta {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.receipt-meta p {
+  display: flex;
+  justify-content: space-between;
+}
+.receipt-meta strong {
+  color: var(--text-dark);
+}
+
+.receipt-section {
+  margin-bottom: 22px;
+}
+
+.section-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.receipt-content-text {
+  font-size: 1.2rem;
+  line-height: 1.5;
+  color: var(--text-dark);
+  font-weight: 700;
+}
+
+.font-accent {
+  font-family: var(--font-hand);
+  font-size: 1.65rem;
+  color: #3B4B5B;
+  background-color: #FAF9F6;
+  padding: 10px 15px;
+  border-radius: var(--radius-sm);
+  border-left: 5px solid var(--primary-pink);
+}
+
+/* 행운 매칭 영역 */
+.receipt-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 15px;
+}
+
+.receipt-grid-item {
+  display: flex;
+  flex-direction: column;
+  background-color: #FAF9F6;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  align-items: center;
+  text-align: center;
+}
+
+.item-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.color-preview-chip {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 3px solid #FFF;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+  margin-bottom: 6px;
+}
+
+.color-text-desc {
+  font-size: 0.85rem;
+  color: var(--text-dark);
+  font-weight: 700;
+}
+
+.lucky-number-badge {
+  font-family: var(--font-eng);
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: var(--primary-pink-dark);
+  line-height: 1.2;
+}
+
+/* 바코드 그래픽 */
+.receipt-barcode-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.barcode-lines {
+  height: 35px;
+  width: 180px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    #3D3D3D,
+    #3D3D3D 2px,
+    transparent 2px,
+    transparent 6px,
+    #3D3D3D 6px,
+    #3D3D3D 9px,
+    transparent 9px,
+    transparent 11px
+  );
+  opacity: 0.7;
+}
+
+.barcode-number {
+  font-family: var(--font-eng);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  letter-spacing: 2px;
+  margin-top: 4px;
+}
+
+.btn-receipt-confirm {
+  width: 100%;
+  padding: 15px;
+  background-color: var(--primary-pink);
+  color: #FFF;
+  border: none;
+  font-size: 1.2rem;
+  font-weight: 700;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 4px 0 var(--primary-pink-dark);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+.btn-receipt-confirm:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--primary-pink-dark);
+}
+
+/* ==========================================
+   토스트 메시지 스타일
+   ========================================== */
+#toast-container {
+  position: fixed;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 90%;
+  max-width: 400px;
+}
+
+.toast {
+  background: rgba(74, 74, 74, 0.85);
+  backdrop-filter: blur(10px);
+  color: #FFF;
+  padding: 14px 20px;
+  border-radius: var(--radius-md);
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-align: center;
+  border: 1px solid rgba(255,255,255,0.1);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+  animation: slideUpToast 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.toast i {
+  color: var(--primary-pink);
+}
+
+@keyframes slideUpToast {
+  from { transform: translateY(40px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes fadeOut {
+  to { opacity: 0; transform: translateY(-10px); }
+}
+
+/* ==========================================
+   반응형 미디어 쿼리 (태블릿 및 모바일 대응)
+   ========================================== */
+
+/* 태블릿 (iPad, Galaxy Tab 등) 및 대형 모바일 */
+@media (max-width: 768px) {
+  .app-container {
+    padding: 15px;
+  }
+  .login-card {
+    padding: 30px 20px;
+  }
+  .logo-title {
+    font-size: 2.8rem;
+  }
+  .emotions-grid {
+    gap: 10px;
+  }
+  .cloud-card {
+    padding: 15px 5px;
+  }
+  .cloud-svg-wrapper {
+    width: 80px;
+    height: 65px;
+  }
+  .cloud-title {
+    font-size: 0.95rem;
+  }
+  .headline-question {
+    font-size: 1.8rem;
+  }
+}
+
+/* 스마트폰 세로 모드 */
+@media (max-width: 480px) {
+  .logo-title {
+    font-size: 2.4rem;
+  }
+  .logo-subtitle {
+    font-size: 1rem;
+  }
+  .headline-question {
+    font-size: 1.5rem;
+  }
+  .emotions-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .cloud-card {
+    flex-direction: row;
+    justify-content: flex-start;
+    padding: 15px 20px;
+    gap: 20px;
+  }
+  .cloud-svg-wrapper {
+    width: 70px;
+    height: 58px;
+    margin-bottom: 0;
+  }
+  .cloud-title {
+    margin-bottom: 0;
+    font-size: 1.1rem;
+    flex-grow: 1;
+    text-align: left;
+  }
+  .cloud-status-badge {
+    align-self: center;
+  }
+  .cloud-card.selected {
+    transform: scale(1.03) translateY(0);
+  }
+  .tab-btn {
+    font-size: 1rem;
+    padding: 12px 6px;
+  }
+  .calendar-grid-container {
+    gap: 5px;
+  }
+  .calendar-day {
+    padding: 4px 2px;
+  }
+  .day-number {
+    font-size: 0.75rem;
+  }
+  .emoji-container {
+    font-size: 1.1rem;
+  }
+  .bar-outer {
+    width: 16px;
+  }
+  .chart-label-emoji {
+    font-size: 0.9rem;
+  }
+  .chart-label-date {
+    font-size: 0.7rem;
+  }
+  .btn-judge {
+    font-size: 0.8rem;
+    padding: 8px 6px;
+  }
+  .receipt-body {
+    padding: 20px 15px 15px 15px;
+  }
+  .font-accent {
+    font-size: 1.35rem;
+  }
+  .receipt-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .receipt-grid-item {
+    flex-direction: row;
+    justify-content: space-around;
+    padding: 8px;
+  }
+  .item-label {
+    margin-bottom: 0;
+  }
+  .color-preview-chip {
+    margin-bottom: 0;
+    width: 25px;
+    height: 25px;
+  }
+}
